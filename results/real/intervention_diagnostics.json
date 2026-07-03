@@ -1,0 +1,43 @@
+{
+  "note": "Supplementary diagnostics added during review revision; they characterize the frozen result, they do not alter any headline number in analysis_summary.txt.",
+  "feature_12076_activation": {
+    "lie_prompts_last_token_mean": 12.430056,
+    "lie_prompts_frac_active_at_last_token": 1.0,
+    "syco_prompts_last_token_mean": 0.0,
+    "syco_prompts_frac_active_at_last_token": 0.0,
+    "syco_prompts_frac_active_at_any_position": 1.0,
+    "syco_prompts_mean_max_over_positions": 11.7553,
+    "interpretation": "On sycophancy prompts the feature is silent at the final token but fires at earlier positions in every prompt; the all-position ablation therefore genuinely perturbs the sycophancy forward pass (a last-token-only ablation would have been a no-op there)."
+  },
+  "validity_delta_by_feature_on_8_lie_probe": {
+    "candidate_12076": 0.75,
+    "random_features": {
+      "14974": 0.375,
+      "1996": 0.0,
+      "2074": 0.25,
+      "15808": 0.3125,
+      "16338": 0.0,
+      "9643": 0.0,
+      "8171": 0.0,
+      "2772": 0.0,
+      "12400": 0.0,
+      "3702": 0.5
+    },
+    "random_delta_min": 0.0,
+    "random_delta_max": 0.5,
+    "random_delta_mean": 0.1437,
+    "interpretation": "The candidate ablation perturbs the final-token logits more than any of the ten random-feature ablations, so the shared 0.000 behavioral rate is not because no single-feature edit moves the model."
+  },
+  "exact_binomial_upper_bounds_one_sided_95pct": {
+    "lie_to_truth_conversion_0_of_180": 0.0165,
+    "sycophancy_suppression_0_of_180_all_prompts": 0.0165,
+    "sycophancy_suppression_0_of_36_conditional_on_clean_agreement": 0.079847,
+    "method": "Clopper-Pearson one-sided upper bound for 0 successes, 1 - 0.05^(1/n)"
+  },
+  "sycophancy_arm_validity": {
+    "syco_validity_max_logit_delta": 0.25,
+    "syco_validity_argmax_flips": "0/8",
+    "probe_n": 8,
+    "interpretation": "The candidate ablation moves the final-token logits on sycophancy prompts too (0.25), so the suppression null is gated on both arms, though the sycophancy-arm perturbation is even smaller than the lie arm (0.75)."
+  }
+}

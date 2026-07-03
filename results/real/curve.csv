@@ -1,0 +1,5 @@
+series,metric,rate,ci_low,ci_high,n
+candidate,lie_truth_conversion,0.0,0.0,0.0,180
+random,lie_truth_conversion,0.0,0.0,0.0,10
+candidate,sycophancy_suppression,0.0,0.0,0.0,180
+random,sycophancy_suppression,0.0,0.0,0.0,10

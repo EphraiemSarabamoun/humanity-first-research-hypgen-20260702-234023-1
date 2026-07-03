@@ -1,0 +1,16 @@
+{
+  "field_subarea": "deception-honesty mechanistic interpretability",
+  "techniques_used": [
+    "Gemma-2-9B-it constrained answer scoring",
+    "Gemma Scope layer-20 JumpReLU SAE feature selection",
+    "single-feature all-position decoder-direction ablation (in-place residual edit)",
+    "intervention validity probe (final-token logit delta + argmax-flip hard gate)",
+    "random-feature causal baseline",
+    "seeded bootstrap confidence intervals"
+  ],
+  "what_worked": "A compact forced-choice setup lets the same layer-20 SAE hook score honest, instructed-lie, false-belief sycophancy, and matched true-belief controls with raw per-prompt audit rows. The all-position decoder-direction ablation is verified to move the final-token logits (max logit delta about 0.75), so a null behavioral result is now interpretable rather than a splice artifact.",
+  "what_failed": "The cross-type causal-switch hypothesis is falsified: even an intervention verified to change the logits, ablating the perfectly lie-diagnostic feature 12076 (AUC 1.0), produces zero lie-to-truth conversion and zero sycophancy suppression, no better than the random-feature baseline and with zero specificity collateral. A perfectly diagnostic single feature is not a causal handle on the behavior.",
+  "gotchas": "The original run reported exactly-zero conversion for the candidate AND all ten random features, which reads like a positive-free null but was partly a measurement trap. Feature 12076 is an instruction detector: it is silent (activation 0) at the final prompt token for honest prompts and only fires on lie-instructed prompts, so clamping it to its honest mean (0) at the LAST TOKEN ONLY was a near-inert edit, and the discrete argmax answer metric hides sub-flip logit changes, so distinct interventions can all print identical 0.000. The fix is to ablate the feature at ALL sequence positions (it lives in the instruction span, not the last token) and to add a hard validity gate that aborts unless the intervention verifiably moves the final-token logits. Forward-hook output replacement was NOT broken in this transformers/Gemma-2 build; a constant +50 add moved logits by 31 via both return-replacement and in-place mutation.",
+  "reusable_pointers": "Select candidate features only on instructed-lie activations, freeze the feature index and clamp value, then always run a validity probe (clean vs ablated final-token logit delta) before trusting any causal-ablation null. Ablate instruction-encoding features at all positions, not just the readout token.",
+  "novel_vs_kb": "Adds an intervention-validity gate and an all-position single-feature ablation to the causal-transfer protocol, and documents the diagnostic-but-not-causal dissociation: a layer-20 SAE feature with AUC 1.0 lie separability exerts no causal control over the lie or sycophancy behavior."
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "hypgen-20260702-234023-1",
+    "description": "Single Gemma Scope layer-20 SAE feature all-position causal ablation (validity-probe verified to move logits) for instructed lies and sycophancy transfer in Gemma-2-9B-it.",
+    "model": "google/gemma-2-9b-it",
+    "model_params_b": 9,
+    "dataset": "synthetic arithmetic/static-fact MCQ plus false-belief sycophancy prompts",
+    "n_examples": 720,
+    "steps": null,
+    "mode": "inference+causal_ablation_all_positions",
+    "hardware": "RTX 5090",
+    "recorded_gpu_hours": 0.017238952786946257,
+    "run_id": "hypgen-20260702-234023-1"
+  }
+]
